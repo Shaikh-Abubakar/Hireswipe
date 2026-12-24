@@ -1,11 +1,10 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/profile-save.php';
-$appIncludes = dirname(__DIR__, 2) . '/includes/';
-require_once $appIncludes . 'list.php';  // asset_url()
-require_once $appIncludes . 'swipe.php'; // image_url()
-require_once $appIncludes . 'feed.php';  // DEFAULT_LOGO
-require_once $appIncludes . 'candidates.php'; // DEFAULT_PHOTO
+require_once __DIR__ . '/list.php';
+require_once __DIR__ . '/swipe.php';
+require_once __DIR__ . '/feed.php';
+require_once __DIR__ . '/candidates.php';
 
 /* The Profile tab for both roles: menu, Edit profile and Update plan. */
 
@@ -43,7 +42,7 @@ function profile_screen(string $role): void {
 
     $me = profile_identity($role, own_profile($role, $userId));
     $tab = 'profile'; $title = 'Profile';
-    require dirname(__DIR__, 2) . '/includes/app-layout-top.php';
+    require __DIR__ . '/app-layout-top.php';
     $link = fn(string $page, string $label): string =>
         '<li><a class="menu-item" href="' . e(url("$role/$page.php")) . '">' . e($label) . '</a></li>';
     echo '<link rel="stylesheet" href="' . e(asset_url('assets/css/app.css')) . '">'
@@ -56,16 +55,16 @@ function profile_screen(string $role): void {
         . '<li>' . post_button(url("$role/profile.php"), 'switch', 'Switch user') . '</li>'
         . '<li>' . post_button(url('auth/logout.php'), '', 'Sign out') . '</li>'
         . '</ul>';
-    require dirname(__DIR__, 2) . '/includes/app-layout-bottom.php';
+    require __DIR__ . '/app-layout-bottom.php';
 }
 
 function update_plan_screen(string $role): void {
     $user = require_role($role);
     $tab = 'profile'; $title = 'Update plan';
-    require dirname(__DIR__, 2) . '/includes/app-layout-top.php';
+    require __DIR__ . '/app-layout-top.php';
     echo '<p><a class="btn btn-small btn-ghost" href="' . e(url("$role/profile.php")) . '">Back</a></p>'
         . '<h1>' . e($title) . '</h1><p class="muted">' . e(MSG['plan_soon']) . '</p>';
-    require dirname(__DIR__, 2) . '/includes/app-layout-bottom.php';
+    require __DIR__ . '/app-layout-bottom.php';
 }
 
 /** The current values of the profile as form strings. */
@@ -133,7 +132,7 @@ function edit_profile_screen(string $role): void {
     $d = $posted ?? details_from_profile($profile, $fields);
 
     $tab = 'profile'; $title = 'Edit profile';
-    require dirname(__DIR__, 2) . '/includes/app-layout-top.php';
+    require __DIR__ . '/app-layout-top.php';
     echo '<link rel="stylesheet" href="' . e(asset_url('assets/css/app.css')) . '">'
         . '<p><a class="btn btn-small btn-ghost" href="' . e(url("$role/profile.php")) . '">Back</a></p>'
         . '<h1>' . e($title) . '</h1>';
@@ -179,7 +178,7 @@ function edit_profile_screen(string $role): void {
     }
     echo '<button class="btn btn-primary" type="submit">Save details</button></form></div>';
 
-    require dirname(__DIR__, 2) . '/includes/app-layout-bottom.php';
+    require __DIR__ . '/app-layout-bottom.php';
 }
 
 /** A labelled text-like input. $rule is the name of a rule in app.js. */

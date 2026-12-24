@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/profile-rules.php';
-require_once dirname(__DIR__, 2) . '/includes/jobs.php'; // WORKPLACE_TYPES
+require_once __DIR__ . '/jobs.php';
 
 /*
  * Reading and saving the signed-in user's OWN profile. Every function takes the

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-$appIncludes = dirname(__DIR__, 2) . '/includes/';
+$appIncludes = __DIR__ . '/';
 require_once $appIncludes . 'bootstrap.php';
 require_once $appIncludes . 'uploads.php';
 require_once $appIncludes . 'field-rules.php';

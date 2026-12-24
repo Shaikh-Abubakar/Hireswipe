@@ -1,0 +1,81 @@
+<?php
+declare(strict_types=1);
+
+// Every authentication message lives here. JavaScript receives the same text
+// through data-error attributes, so there is only one place to edit.
+const GENERIC_ERROR = 'Something went wrong please try again later.';
+
+const MSG = [
+    // Field errors
+    'first_name'       => 'Enter a valid first name.',
+    'last_name'        => 'Enter a valid last name.',
+    'email'            => 'Enter a valid email.',
+    'phone'            => 'Enter a valid phone number.',
+    'password'         => 'Enter a valid password.',
+    'confirm_password' => 'Enter a valid confirm password.',
+    'otp'              => 'Enter a valid OTP.',
+    'email_taken'      => 'That email is already registered.',
+    'phone_taken'      => 'That phone number is already registered.',
+
+    // Hints
+    'password_hint'    => '8+ characters with a letter and a number or symbol.',
+
+    // Sign in and session
+    'login_failed'     => 'The email/phone or password is incorrect.',
+    'login_locked'     => 'Too many failed attempts. Try again in 5 minutes.',
+    'csrf'             => 'Your session expired. Please go back and try again.',
+
+    // OTP
+    'otp_expired'      => 'This code has expired. Select Resend code.',
+    'otp_too_many'     => 'Too many wrong tries. Select Resend code.',
+    'otp_sent'         => 'A new code has been created.',
+    'otp_wait'         => 'Please wait before asking for another code.',
+
+    // Google
+    'google_cancelled' => 'Google sign-in was cancelled.',
+    'google_state'     => 'Google sign-in could not be checked. Please try again.',
+    'google_failed'    => 'Google sign-in failed. Please try again.',
+    'google_use_password' => 'That email already has a password account. Sign in with your password.',
+    'google_unavailable'  => 'This account is not available.',
+
+    // Setup wizard
+    'company_name'     => "Enter a company name of up to 255 characters. Use letters, numbers, spaces and & . , ' ( ) / - only.",
+    'position'         => "Enter your position in up to 255 characters. Use letters, numbers, spaces and & . , ' ( ) / - only.",
+    'address'          => 'Enter an address of up to 255 characters.',
+    'latitude'         => 'Place the pin on the map.',
+    'industry_id'      => 'Choose an industry.',
+    'employment_type'  => 'Choose an employment type.',
+    'salary'           => 'Enter a salary greater than 0, using numbers only.',
+    'job_detail'       => 'Enter the job details.',
+    'job_detail_limit' => 'Character limit reached.',
+    'logo'             => 'Choose a JPG or PNG logo of 1 MB or less.',
+    'upload_too_big'   => 'Your files are larger than the server accepts. Choose smaller files.',
+    'upload_server_limit' => 'That file is larger than the server accepts. Choose a smaller one.',
+    'upload_partial'   => 'The upload did not finish. Please choose the file again.',
+    'upload_type'      => 'That file type is not allowed. Choose a %s file.',
+    'upload_size'      => 'That file is too large. The limit is %d MB.',
+    'upload_expired'   => 'This upload has expired. Choose the file again.',
+
+    // Job seeker wizard
+    'full_name'        => "Enter your name in up to 255 characters. Use letters, spaces and . ' - only.",
+    'age'              => 'Enter your age as a whole number from 16 to 100.',
+    'nationality'      => "Enter your nationality in up to 255 characters. Use letters, spaces and . ' ( ) - only.",
+    'qualification'    => "Enter your qualification in up to 255 characters. Use letters, numbers, spaces and & + . , ' ( ) / - only.",
+    'experience_years' => 'Enter experience in whole years, 0 or more.',
+    'experience_age'   => 'Experience should be less than age',
+    'expected_salary'  => 'Enter a salary greater than 0, using numbers only.',
+    'industry_ids'     => 'Choose at least one industry.',
+    'ticket_required'  => 'Please enter at least one ticket value.',
+    'ticket_name'      => 'Enter a name for this PDF.',
+    'ticket_long'      => 'Use 255 characters or fewer.',
+    'picture'          => 'Choose a JPG or PNG photo and crop it.',
+    'picture_crop'     => 'Select Use this crop first.',
+    'camera_failed'    => 'The camera is not available. Choose a file instead.',
+    'cv'               => 'Upload your CV as a PDF of 5 MB or less.',
+
+    // Map picker
+    'search_empty'     => 'Type an address, then select Search.',
+    'search_none'      => 'No match found. Edit the address, or place the pin on the map yourself.',
+    'search_failed'    => 'Search is not available. Type your address and place the pin on the map yourself.',
+    'map_failed'       => 'The map could not load. Check your connection and refresh the page.',
+];

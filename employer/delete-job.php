@@ -14,4 +14,5 @@ if (!find_own_job($jobId, $employerId)) job_not_found($user);
 delete_job($jobId, $employerId);
 flash('success', MSG['job_deleted']);
 $page = post('page');
-redirect('employer/post-job.php?page=' . (ctype_digit($page) ? (int)$page : 1));
+$back = post('from') === 'search' ? 'employer/search.php?tab=job&' : 'employer/post-job.php?';
+redirect($back . 'page=' . (ctype_digit($page) ? (int)$page : 1));

@@ -26,15 +26,39 @@ function lock_seeker(int $seekerId): void {
     db()->prepare('SELECT id FROM seeker_profiles WHERE id = ? FOR UPDATE')->execute([$seekerId]);
 }
 
-/** Adds the interview with its Jitsi link. False if one already exists. */
+/**
+ * The ONLY place that creates an interview. Saves it with its video link and
+ * notifies both users. False (and no notifications) if one already exists.
+ */
 function create_interview(int $employerId, int $seekerId, int $jobId): bool {
-    $link = 'https://meet.jit.si/HireSwipe-' . bin2hex(random_bytes(20));
-    // Unique key (seeker_id, job_id): a live row is left alone, a deleted one is restored.
-    $stmt = db()->prepare('INSERT INTO interviews (employer_id, seeker_id, job_id, video_link) VALUES (?, ?, ?, ?)
-                           ON DUPLICATE KEY UPDATE
-                             video_link = IF(is_deleted = 1, VALUES(video_link), video_link), is_deleted = 0');
-    $stmt->execute([$employerId, $seekerId, $jobId, $link]);
-    return $stmt->rowCount() > 0;
+    return in_transaction(function () use ($employerId, $seekerId, $jobId): bool {
+        // Both users read this one stored link, so they always join the same room.
+        $link = rtrim(MEETING_BASE_URL, '/') . '/HireSwipe-' . bin2hex(random_bytes(20));
+        // Unique key (seeker_id, job_id): a live row is left alone, a deleted one is restored.
+        // is_deleted is reset last, so the IF()s still see the old value.
+        $stmt = db()->prepare('INSERT INTO interviews (employer_id, seeker_id, job_id, video_link) VALUES (?, ?, ?, ?)
+                               ON DUPLICATE KEY UPDATE
+                                 video_link = IF(is_deleted = 1, VALUES(video_link), video_link),
+                                 created_at = IF(is_deleted = 1, CURRENT_TIMESTAMP, created_at),
+                                 is_deleted = 0');
+        $stmt->execute([$employerId, $seekerId, $jobId, $link]);
+        if ($stmt->rowCount() === 0) return false;
+
+        $stmt = db()->prepare(
+            'SELECT j.title, e.company_name, e.user_id AS employer_user_id, s.full_name, s.user_id AS seeker_user_id
+             FROM jobs j
+             JOIN employer_profiles e ON e.id = ?
+             JOIN seeker_profiles s ON s.id = ?
+             WHERE j.id = ?');
+        $stmt->execute([$employerId, $seekerId, $jobId]);
+        $i = $stmt->fetch();
+        foreach ([['seeker', $i['seeker_user_id'], $i['company_name']],
+                  ['employer', $i['employer_user_id'], $i['full_name']]] as [$role, $userId, $other]) {
+            notify((int)$userId, $role, 'interview', MSG['notif_interview_title'],
+                sprintf(MSG['notif_interview'], $other, $i['title']));
+        }
+        return true;
+    });
 }
 
 /**
@@ -70,8 +94,6 @@ function check_match(int $seekerId, int $jobId): ?array {
                   ['employer', $m['employer_user_id'], $m['full_name']]] as [$role, $userId, $other]) {
             notify((int)$userId, $role, 'match', MSG['notif_match_title'],
                 sprintf(MSG['notif_match'], $other, $m['title']));
-            notify((int)$userId, $role, 'interview', MSG['notif_interview_title'],
-                sprintf(MSG['notif_interview'], $other, $m['title']));
         }
         return ['company' => $m['company_name'], 'title' => $m['title']];
     });

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/feed.php';
+require_once __DIR__ . '/list.php';
 
 /* The seeker's Apply tab: Invited, Applied and More jobs for you. */
 
@@ -39,27 +40,12 @@ function apply_page(string $list, int $seekerId, int $userId, string $cursor = '
         $params = [$userId, $seekerId, $seekerId];
         if ($query !== '') {
             $where .= ' AND (j.title LIKE ? OR j.description LIKE ? OR p.company_name LIKE ? OR j.address LIKE ?)';
-            // Backslash is MySQL's default LIKE escape, so % and _ match themselves.
-            $like = '%' . addcslashes(mb_substr($query, 0, 100), '\\%_') . '%';
+            $like = like_pattern($query);
             array_push($params, $like, $like, $like, $like);
         }
     }
-    if (preg_match('/^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\|(\d+)$/', $cursor, $m)) {
-        $where .= " AND ($sort < ? OR ($sort = ? AND $id < ?))";
-        array_push($params, $m[1], $m[1], $m[2]);
-    }
-    // One extra row tells us whether "Load more" is needed.
-    $stmt = db()->prepare("SELECT $select, $sort AS sort_date $from WHERE $where
-                           ORDER BY $sort DESC, $id DESC LIMIT " . (JOBS_PER_PAGE + 1));
-    $stmt->execute($params);
-    $rows = $stmt->fetchAll();
-    $more = count($rows) > JOBS_PER_PAGE;
-    $rows = array_slice($rows, 0, JOBS_PER_PAGE);
-    $last = end($rows);
-    return [
-        'html' => implode('', array_map(fn(array $row) => apply_item($list, $row), $rows)),
-        'next' => $more ? $last['sort_date'] . '|' . $last['id'] : null,
-    ];
+    return keyset_page($select, $from, $where, $params, $sort, $id, $cursor,
+        fn(array $row): string => apply_item($list, $row));
 }
 
 function apply_button(string $act, string $label, string $style): string {
@@ -147,11 +133,6 @@ function answer_invitation(int $seekerId, int $userId, int $invitationId, string
         db()->prepare('UPDATE invitations SET status = ? WHERE id = ?')->execute([$status, $invitationId]);
         if ($status === 'accepted') {
             create_interview((int)$inv['employer_id'], $seekerId, (int)$inv['job_id']);
-            foreach ([['seeker', $userId, $inv['company_name']],
-                      ['employer', $inv['employer_user_id'], $inv['full_name']]] as [$role, $to, $other]) {
-                notify((int)$to, $role, 'interview', MSG['notif_interview_title'],
-                    sprintf(MSG['notif_interview'], $other, $inv['title']));
-            }
         }
         return $status;
     });

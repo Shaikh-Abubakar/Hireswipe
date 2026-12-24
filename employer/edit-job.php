@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         update_job($jobId, (int)$employer['id'], $data);
         flash('success', MSG['job_updated']);
-        redirect('employer/post-job.php');
+        redirect(($_GET['from'] ?? '') === 'search' ? 'employer/search.php?tab=job' : 'employer/post-job.php');
     }
 }
 

@@ -60,8 +60,8 @@ function save_candidate_action(int $employerId, int $userId, int $seekerId, stri
     });
 }
 
-/** Card and full profile, or the empty state. */
-function candidate_card(?array $c): string {
+/** Card and full profile, or the empty state. $open shows the whole profile with no swiping. */
+function candidate_card(?array $c, bool $open = false): string {
     if (!$c) return empty_feed();
     $id = (int)$c['id'];
     $rows = function (string $sql) use ($id): array {
@@ -80,7 +80,7 @@ function candidate_card(?array $c): string {
             . '</li>';
     }
 
-    return '<article class="swipe-card" data-id="' . $id . '">'
+    return '<article class="swipe-card' . ($open ? ' is-static' : '') . '" data-id="' . $id . '">'
         . '<img class="photo" src="' . e(image_url($c['picture_path'], DEFAULT_PHOTO)) . '" alt="" draggable="false">'
         . '<h2>' . e($c['full_name']) . ', ' . (int)$c['age'] . '</h2>'
         . facts_list([
@@ -90,8 +90,8 @@ function candidate_card(?array $c): string {
             'Experience' => $years . ($years === 1 ? ' year' : ' years'),
             'Expected salary' => money((string)$c['expected_salary']),
         ])
-        . details_button('Full profile', 'Hide profile')
-        . '<div id="card-details" class="details" hidden>'
+        . ($open ? '' : details_button('Full profile', 'Hide profile'))
+        . '<div id="card-details" class="details"' . ($open ? '' : ' hidden') . '>'
         . facts_list([
             'Qualification' => $c['qualification'],
             'Nationality' => $c['nationality'],

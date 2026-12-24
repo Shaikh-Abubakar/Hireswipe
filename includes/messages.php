@@ -114,4 +114,19 @@ const MSG = [
     'applied_ok'            => 'Application sent.',
     'notif_applicant_title' => 'New applicant',
     'notif_applicant'       => '%s applied for %s.',
+
+    // Employer Search
+    'invite_sent'           => 'Invitation sent.',
+    'invite_duplicate'      => 'You have already invited this person for that job.',
+    'invite_interview'      => 'An interview already exists for this person and job.',
+    'invite_gone'           => 'That candidate or job is no longer available.',
+    'notif_invite_title'    => 'New invitation',
+    'notif_invite'          => '%s invited you to apply for %s.',
+    // Interview tab
+    'job_closed'            => 'Job no longer open',
+    'meeting_note'          => 'If the meeting asks for a moderator, one person needs to sign in on the meeting site.',
+    'interview_noscript'    => 'Turn on JavaScript to load more interviews.',
+    'interest_saved'        => 'Interest shown.',
+    'interest_scheduled'    => 'Interest shown. An interview is already scheduled.',
+    'applicant_gone'        => 'That applicant is no longer available.',
 ];

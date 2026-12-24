@@ -36,11 +36,13 @@ function job_list(?int $employerId, bool $manage, string $path): void {
             . e(WORKPLACE_TYPES[$job['workplace_type']] ?? '') . ', ' . e($job['job_type']) . ', '
             . $years . ($years === 1 ? ' year' : ' years') . ', salary ' . e(money((string)$job['salary'])) . '</p></div>';
         if ($manage) {
+            $from_search = str_starts_with($path, 'employer/search.php');
             echo '<div class="job-actions">'
-                . '<a class="btn btn-small btn-ghost" href="' . e(url("employer/edit-job.php?id=$id")) . '">Edit</a>'
+                . '<a class="btn btn-small btn-ghost" href="' . e(url("employer/edit-job.php?id=$id" . ($from_search ? '&from=search' : ''))) . '">Edit</a>'
                 . '<form method="post" action="' . e(url('employer/delete-job.php')) . '" data-confirm="' . e(MSG['job_confirm_delete']) . '">'
                 . '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">'
                 . '<input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="page" value="' . $page . '">'
+                . ($from_search ? '<input type="hidden" name="from" value="search">' : '')
                 . '<button class="btn btn-small btn-ghost" type="submit">Delete</button></form></div>';
         }
         echo '</li>';
@@ -48,7 +50,8 @@ function job_list(?int $employerId, bool $manage, string $path): void {
     echo '</ul>';
 
     if ($pages > 1) {
-        $link = fn(int $n, string $label): string => '<a class="btn btn-small btn-ghost" href="' . e(url("$path?page=$n")) . "\">$label</a>";
+        $sep = str_contains($path, '?') ? '&' : '?';
+        $link = fn(int $n, string $label): string => '<a class="btn btn-small btn-ghost" href="' . e(url("$path{$sep}page=$n")) . "\">$label</a>";
         echo '<nav class="pager" aria-label="Pages">' . ($page > 1 ? $link($page - 1, 'Previous') : '')
             . "<span class=\"muted\">Page $page of $pages</span>" . ($page < $pages ? $link($page + 1, 'Next') : '') . '</nav>';
     }

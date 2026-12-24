@@ -13,3 +13,6 @@ define('OTP_DEMO_MODE', true); // Demo only: shows the OTP in the browser instea
 // Google sign-in. Leave both empty to hide the button.
 define('GOOGLE_CLIENT_ID', '');
 define('GOOGLE_CLIENT_SECRET', '');
+
+// Video meetings. A random room name is added to this address for each interview.
+define('MEETING_BASE_URL', 'https://meet.jit.si/');

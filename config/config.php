@@ -8,3 +8,6 @@ define('DB_NAME', 'hireswipe');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('OTP_DEMO_MODE', true); // Demo only: show OTP in the browser instead of sending SMS.
+
+// Video meetings. A random room name is added to this address for each interview.
+define('MEETING_BASE_URL', 'https://meet.jit.si/');

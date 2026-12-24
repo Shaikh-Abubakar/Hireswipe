@@ -1,0 +1,8 @@
+config/config.php
+*.log
+
+# Ignore uploaded files, keep the folders and their rules
+uploads/**
+!uploads/**/
+!uploads/**/.gitkeep
+!uploads/**/.htaccess

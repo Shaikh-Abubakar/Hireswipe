@@ -1,0 +1,4 @@
+<?php $flash = take_flash(); ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f8fc"><title><?= e(APP_NAME) ?> — Hiring and job search, in one place</title><link rel="stylesheet" href="<?= e(url('assets/css/style.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/style.css')) ?>"></head>
+<body class="auth-body"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><header class="topbar auth-topbar"><a class="brand" href="<?= e(url('index.php')) ?>"><span class="brand-mark">H</span>HireSwipe</a><span class="top-note">Role-to-profile matching</span></header><main class="auth-shell"><section class="auth-panel"><div class="auth-content">
+<?php if ($flash): ?><div class="alert alert-<?= e($flash['type']) ?>" role="alert"><?= e($flash['message']) ?></div><?php endif; ?>

@@ -1,0 +1,68 @@
+/* Signed-in pages. Uses the colours from style.css. */
+.app-body .topbar{border-bottom:1px solid var(--line);padding-top:16px;padding-bottom:16px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:750;padding:10px 14px;border-radius:12px}
+.tabs a:hover{color:var(--ink)}
+.tabs a.is-current{color:#17122d;background:linear-gradient(105deg,var(--lime),var(--cyan))}
+.app-main{position:relative;z-index:1;width:min(760px,calc(100% - 32px));margin:0 auto;padding-bottom:48px}
+.app-main h1{font-size:clamp(1.7rem,5vw,2.3rem)}
+.app-main h2{margin:40px 0 14px}
+.muted{color:var(--muted);font-size:.85rem}
+.job-form input[readonly]{opacity:.65}
+.job-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.job{display:flex;justify-content:space-between;gap:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-wrap:anywhere}
+.job>div:first-child{min-width:0}
+.job h3{margin:0 0 6px}
+.job p{margin:4px 0;font-size:.85rem;line-height:1.5}
+.job-actions{display:flex;gap:8px;align-items:flex-start}
+.job-actions form{margin:0}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px}
+@media(max-width:800px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line)}
+  .tabs a{flex:1;text-align:center;padding:12px 4px;font-size:.78rem}
+  .app-main{padding-bottom:110px}
+}
+@media(max-width:560px){.job{flex-direction:column}}
+/* Apply tab */
+.app-main [hidden]{display:none}
+.apply-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#apply-search{width:100%;margin-bottom:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+.apply-item{justify-content:flex-start}
+.apply-item>div:not(.job-actions){flex:1;min-width:0}
+.apply-item .logo{width:56px;height:56px;flex:none;object-fit:contain;border-radius:12px;background:#fff}
+.apply-item .status{font-weight:800;color:var(--cyan)}
+.apply-item summary{cursor:pointer;font-size:.85rem;color:var(--cyan);padding:8px 0}
+/* Employer Search */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.filters input,.filters select{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+.row-link{display:flex;gap:16px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.row-link>div{min-width:0}
+.apply-item .photo-thumb{width:56px;height:56px;flex:none;object-fit:cover;border-radius:50%}
+.swipe-card.is-static{cursor:auto;user-select:text;touch-action:auto}
+.invite-jobs{max-height:50vh;overflow-y:auto}
+.alert-success{border:1px solid #d6ff6455;background:#d6ff6412;color:var(--lime)}
+/* Interview tab */
+.apply-item .job-actions .btn{text-decoration:none}
+/* Notifications */
+.job-list form{margin:0}
+.job.notif{width:100%;justify-content:flex-start;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.job.notif.is-unread{border-color:var(--cyan)}
+.notif-icon{flex:none;color:var(--cyan)}
+.notif-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notif-text{display:grid;gap:4px;min-width:0;font-size:.9rem;line-height:1.45}
+.notif-new{font-size:.75rem;font-weight:800;color:var(--cyan)}
+.notif-all{display:flex;justify-content:center;margin-top:14px}
+.job.switch-row{flex-direction:row;align-items:center}
+.switch-row .btn{min-width:64px}
+/* Profile tab */
+.profile-head{text-align:center;margin:20px 0}
+.profile-head h1{overflow-wrap:anywhere}
+.profile-image{width:112px;height:112px;border:1px solid var(--line);background:#fff}
+.profile-image.is-seeker{object-fit:cover;border-radius:50%}
+.profile-image.is-employer{object-fit:contain;border-radius:20px}
+.profile-menu{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.profile-menu form{margin:0}
+.menu-item{display:block;width:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;font-weight:750;text-align:left;text-decoration:none;cursor:pointer}
+.menu-item:hover{border-color:var(--cyan)}
+.group-label{margin:0;font-size:.78rem;font-weight:700}
+.file-link{font-size:.8rem;color:var(--cyan)}

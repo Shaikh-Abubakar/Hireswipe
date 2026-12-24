@@ -1,0 +1,9 @@
+Options -Indexes -ExecCGI
+
+# Never serve or run PHP from the uploads folder
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pht|phps)(\.|$)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>

@@ -1,0 +1,30 @@
+/* Job seeker Home. Uses the colours from style.css. */
+.app-main [hidden]{display:none}
+.feed{max-width:440px;margin:0 auto}
+.feed-top{display:flex;align-items:center;gap:8px;margin:12px 0}
+.feed-top h1{flex:1;margin:0;font-size:1.45rem}
+.icon-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.icon-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#deck{overflow-x:clip}
+.swipe-card{padding:20px;border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow-wrap:anywhere;cursor:grab;user-select:none;touch-action:pan-y}
+.swipe-card:active{cursor:grabbing}
+.swipe-card.is-moving{transition:transform .22s ease-out,opacity .22s ease-out}
+.swipe-card[data-hint=interested]{border-color:var(--lime)}
+.swipe-card[data-hint=reject]{border-color:var(--pink)}
+.swipe-card .logo{display:block;width:72px;height:72px;object-fit:contain;border-radius:14px;background:#fff}
+.swipe-card .company{margin:14px 0 2px;color:var(--muted);font-size:.9rem}
+.swipe-card h2{margin:0 0 14px;font-size:1.35rem;line-height:1.25}
+.facts{margin:0 0 14px}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.85rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;text-align:right;font-weight:700;min-width:0}
+.details{margin-top:14px}
+.description{white-space:pre-line;font-size:.88rem;line-height:1.6}
+.swipe-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.empty-feed{text-align:center;color:var(--muted);padding:56px 0}
+#feed-error{margin:12px 0 0}
+.match{width:min(340px,calc(100% - 32px));padding:28px 22px;border:1px solid var(--lime);border-radius:var(--radius);background:var(--panel);color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.match::backdrop{background:#0b0a1ecc}
+.match h2{margin:0 0 10px;color:var(--lime)}
+.match .btn{width:100%;margin-top:10px}
+.match form{margin:0}

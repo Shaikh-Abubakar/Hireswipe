@@ -91,4 +91,14 @@ const MSG = [
     'search_none'      => 'No match found. Edit the address, or place the pin on the map yourself.',
     'search_failed'    => 'Search is not available. Type your address and place the pin on the map yourself.',
     'map_failed'       => 'The map could not load. Check your connection and refresh the page.',
+
+    // Job seeker Home and matching
+    'action_failed'         => 'Could not save that. Check your connection and try again.',
+    'job_gone'              => 'That job is no longer available.',
+    'match_title'           => "It's a match!",
+    'match_text'            => 'You and %s matched for %s. Your interview is scheduled.',
+    'notif_match_title'     => 'New match',
+    'notif_match'           => 'You matched with %s for %s.',
+    'notif_interview_title' => 'Interview scheduled',
+    'notif_interview'       => 'Your interview with %s for %s is ready.',
 ];

@@ -5,6 +5,7 @@
   const actions = document.getElementById('actions');
   const errorBox = document.getElementById('feed-error');
   const dialog = document.getElementById('match');
+  const yes = actions.querySelector('[data-yes]').dataset.act; // swipe right
   const START = 10; // px of movement before a gesture counts as anything
   let busy = false, drag = null, ignoreClick = false;
 
@@ -12,7 +13,7 @@
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const move = (el, x) => {
     el.style.transform = x ? `translateX(${x}px) rotate(${x / 25}deg)` : '';
-    el.dataset.hint = x > 40 ? 'interested' : x < -40 ? 'reject' : '';
+    el.dataset.hint = x > 40 ? 'yes' : x < -40 ? 'reject' : '';
   };
   const showError = text => { errorBox.textContent = text; errorBox.hidden = !text; };
   const setBusy = value => {
@@ -20,13 +21,13 @@
     actions.querySelectorAll('button').forEach(b => { b.disabled = value; });
   };
 
-  async function post(jobId, action) {
+  async function post(id, action) {
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 15000);
     try {
       const response = await fetch(feed.dataset.action, {
         method: 'POST',
-        body: new URLSearchParams({ csrf: feed.dataset.csrf, job_id: jobId, action }),
+        body: new URLSearchParams({ csrf: feed.dataset.csrf, id, action }),
         signal: abort.signal
       });
       // Signed out: the server redirected to another page.
@@ -51,18 +52,16 @@
     setBusy(true);
     showError('');
     current.classList.add('is-moving');
-    const way = action === 'interested' ? 1 : -1;
+    const way = action === yes ? 1 : -1;
     move(current, way * window.innerWidth);
     current.style.opacity = '0';
     try {
       const [data] = await Promise.all([post(current.dataset.id, action), wait(220)]);
-      deck.innerHTML = data.card; // built and escaped by job_card() in PHP
+      deck.innerHTML = data.card; // built and escaped in PHP
       actions.hidden = !card();
       showError(data.message);
       if (data.match) {
-        const text = document.getElementById('match-text');
-        const values = [data.match.company, data.match.title];
-        text.textContent = text.dataset.template.replace(/%s/g, () => values.shift());
+        document.getElementById('match-text').textContent = data.match;
         dialog.showModal();
       }
     } catch (error) {
@@ -76,11 +75,11 @@
 
   function toggleDetails() {
     const button = deck.querySelector('[data-details]');
-    const details = document.getElementById('job-details');
+    const details = document.getElementById('card-details');
     if (!button || !details) return;
     details.hidden = !details.hidden;
     button.setAttribute('aria-expanded', String(!details.hidden));
-    button.textContent = details.hidden ? 'Details' : 'Hide details';
+    button.textContent = details.hidden ? button.dataset.more : button.dataset.less;
   }
 
   actions.addEventListener('click', event => {
@@ -90,6 +89,8 @@
 
   deck.addEventListener('click', event => {
     if (ignoreClick) { ignoreClick = false; return; }
+    // Links and the open details must not close the card.
+    if (event.target.closest('a, .details')) return;
     if (card() && !busy && event.target.closest('.swipe-card')) toggleDetails();
   });
 
@@ -123,7 +124,7 @@
     ignoreClick = true;
     el.classList.add('is-moving');
     const needed = Math.min(120, el.offsetWidth * 0.35);
-    if (event.type === 'pointerup' && Math.abs(dx) >= needed) act(dx > 0 ? 'interested' : 'reject');
+    if (event.type === 'pointerup' && Math.abs(dx) >= needed) act(dx > 0 ? yes : 'reject');
     else move(el, 0);
   }
   window.addEventListener('pointerup', release);

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/jobs.php';
 require_once __DIR__ . '/matching.php';
+require_once __DIR__ . '/swipe.php';
 
 const DEFAULT_LOGO = 'assets/img/default-logo.svg';
 
@@ -69,30 +70,32 @@ function save_job_action(int $seekerId, int $userId, int $jobId, string $action)
 
 /** The one card on screen, or the empty state. Used on page load and by job-action.php. */
 function job_card(?array $job): string {
-    if (!$job) return '<p class="empty-feed">' . e(MSG['no_data']) . '</p>';
-
-    $logo = (string)$job['logo_path'];
-    if ($logo === '' || !is_file(__DIR__ . '/../' . $logo)) $logo = DEFAULT_LOGO;
-    $years = (int)$job['experience_required'];
-    $rows = fn(array $list): string => implode('', array_map(
-        fn(string $k, string $v): string => '<div><dt>' . e($k) . '</dt><dd>' . e($v !== '' ? $v : 'Not stated') . '</dd></div>',
-        array_keys($list), $list));
+    if (!$job) return empty_feed();
 
     return '<article class="swipe-card" data-id="' . (int)$job['id'] . '">'
-        . '<img class="logo" src="' . e(url($logo)) . '" alt="" draggable="false">'
+        . '<img class="logo" src="' . e(image_url($job['logo_path'], DEFAULT_LOGO)) . '" alt="" draggable="false">'
         . '<p class="company">' . e($job['company_name']) . '</p>'
         . '<h2>' . e($job['title']) . '</h2>'
-        . '<dl class="facts">' . $rows([
-            'Employment type' => JOB_EMPLOYMENT_TYPES[$job['employment_type']] ?? '',
-            'Experience' => $years . ($years === 1 ? ' year' : ' years'),
-            'Salary' => money((string)$job['salary']),
-        ]) . '</dl>'
-        . '<button type="button" class="btn btn-small btn-ghost" data-details aria-expanded="false" aria-controls="job-details">Details</button>'
-        . '<div id="job-details" class="details" hidden><p class="description">'
-        . e((string)$job['description'] !== '' ? $job['description'] : 'No description.') . '</p>'
-        . '<dl class="facts">' . $rows([
+        . job_summary($job)
+        . details_button('Details', 'Hide details')
+        . '<div id="card-details" class="details" hidden>' . job_details($job) . '</div></article>';
+}
+
+/* The same job details are shown on Home and on the Apply tab. */
+function job_summary(array $job): string {
+    $years = (int)$job['experience_required'];
+    return facts_list([
+        'Employment type' => JOB_EMPLOYMENT_TYPES[$job['employment_type']] ?? '',
+        'Experience' => $years . ($years === 1 ? ' year' : ' years'),
+        'Salary' => money((string)$job['salary']),
+    ]);
+}
+
+function job_details(array $job): string {
+    return '<p class="description">' . e((string)$job['description'] !== '' ? $job['description'] : 'No description.') . '</p>'
+        . facts_list([
             'Address' => (string)$job['address'],
             'Workplace type' => WORKPLACE_TYPES[$job['workplace_type']] ?? '',
             'Job type' => (string)$job['job_type'],
-        ]) . '</dl></div></article>';
+        ]);
 }

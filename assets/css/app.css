@@ -23,3 +23,12 @@
   .app-main{padding-bottom:110px}
 }
 @media(max-width:560px){.job{flex-direction:column}}
+/* Apply tab */
+.app-main [hidden]{display:none}
+.apply-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#apply-search{width:100%;margin-bottom:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+.apply-item{justify-content:flex-start}
+.apply-item>div:not(.job-actions){flex:1;min-width:0}
+.apply-item .logo{width:56px;height:56px;flex:none;object-fit:contain;border-radius:12px;background:#fff}
+.apply-item .status{font-weight:800;color:var(--cyan)}
+.apply-item summary{cursor:pointer;font-size:.85rem;color:var(--cyan);padding:8px 0}

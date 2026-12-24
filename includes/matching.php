@@ -26,6 +26,17 @@ function lock_seeker(int $seekerId): void {
     db()->prepare('SELECT id FROM seeker_profiles WHERE id = ? FOR UPDATE')->execute([$seekerId]);
 }
 
+/** Adds the interview with its Jitsi link. False if one already exists. */
+function create_interview(int $employerId, int $seekerId, int $jobId): bool {
+    $link = 'https://meet.jit.si/HireSwipe-' . bin2hex(random_bytes(20));
+    // Unique key (seeker_id, job_id): a live row is left alone, a deleted one is restored.
+    $stmt = db()->prepare('INSERT INTO interviews (employer_id, seeker_id, job_id, video_link) VALUES (?, ?, ?, ?)
+                           ON DUPLICATE KEY UPDATE
+                             video_link = IF(is_deleted = 1, VALUES(video_link), video_link), is_deleted = 0');
+    $stmt->execute([$employerId, $seekerId, $jobId, $link]);
+    return $stmt->rowCount() > 0;
+}
+
 /**
  * Creates the interview and notifications if this seeker and job now match.
  * $seekerId is seeker_profiles.id. Returns null if there is no NEW match.
@@ -53,12 +64,7 @@ function check_match(int $seekerId, int $jobId): ?array {
         $m = $stmt->fetch();
         if (!$m) return null;
 
-        $link = 'https://meet.jit.si/HireSwipe-' . bin2hex(random_bytes(20));
-        // The unique key (seeker_id, job_id) blocks a second row: rowCount is then 0.
-        $insert = db()->prepare('INSERT INTO interviews (employer_id, seeker_id, job_id, video_link)
-                                 VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id');
-        $insert->execute([$m['employer_id'], $seekerId, $jobId, $link]);
-        if ($insert->rowCount() !== 1) return null;
+        if (!create_interview((int)$m['employer_id'], $seekerId, $jobId)) return null;
 
         foreach ([['seeker', $m['seeker_user_id'], $m['company_name']],
                   ['employer', $m['employer_user_id'], $m['full_name']]] as [$role, $userId, $other]) {

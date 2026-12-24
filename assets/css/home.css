@@ -1,4 +1,4 @@
-/* Job seeker Home. Uses the colours from style.css. */
+/* Home card feeds. Uses the colours from style.css. */
 .app-main [hidden]{display:none}
 .feed{max-width:440px;margin:0 auto}
 .feed-top{display:flex;align-items:center;gap:8px;margin:12px 0}
@@ -9,7 +9,7 @@
 .swipe-card{padding:20px;border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow-wrap:anywhere;cursor:grab;user-select:none;touch-action:pan-y}
 .swipe-card:active{cursor:grabbing}
 .swipe-card.is-moving{transition:transform .22s ease-out,opacity .22s ease-out}
-.swipe-card[data-hint=interested]{border-color:var(--lime)}
+.swipe-card[data-hint=yes]{border-color:var(--lime)}
 .swipe-card[data-hint=reject]{border-color:var(--pink)}
 .swipe-card .logo{display:block;width:72px;height:72px;object-fit:contain;border-radius:14px;background:#fff}
 .swipe-card .company{margin:14px 0 2px;color:var(--muted);font-size:.9rem}
@@ -28,3 +28,13 @@
 .match h2{margin:0 0 10px;color:var(--lime)}
 .match .btn{width:100%;margin-top:10px}
 .match form{margin:0}
+
+/* Candidate card */
+.swipe-card .photo{display:block;width:120px;height:120px;margin:0 auto;object-fit:cover;border-radius:50%}
+.swipe-card .photo+h2{margin-top:14px;text-align:center}
+.details h3{margin:16px 0 6px;font-size:.95rem}
+.tickets{list-style:none;margin:0;padding:0;font-size:.85rem}
+.tickets li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tickets li span:first-child{min-width:0}
+.tickets a{color:var(--cyan);font-weight:800;padding:4px 8px}
+.details .btn-wide{margin-top:12px}

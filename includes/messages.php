@@ -97,8 +97,21 @@ const MSG = [
     'job_gone'              => 'That job is no longer available.',
     'match_title'           => "It's a match!",
     'match_text'            => 'You and %s matched for %s. Your interview is scheduled.',
+    'match_text_many'       => 'You and %s matched for %s. Your interviews are scheduled.',
+    'candidate_gone'        => 'That candidate is no longer available.',
     'notif_match_title'     => 'New match',
     'notif_match'           => 'You matched with %s for %s.',
     'notif_interview_title' => 'Interview scheduled',
     'notif_interview'       => 'Your interview with %s for %s is ready.',
+
+    // Apply tab
+    'empty_invited'         => 'You have no invitations yet.',
+    'empty_applied'         => 'You have not applied to any jobs yet.',
+    'empty_more'            => 'There are no new jobs right now.',
+    'invite_accepted'       => 'Congratulations! Job accepted!',
+    'invite_declined'       => 'Application rejected',
+    'invite_answered'       => 'You have already answered this invitation.',
+    'applied_ok'            => 'Application sent.',
+    'notif_applicant_title' => 'New applicant',
+    'notif_applicant'       => '%s applied for %s.',
 ];

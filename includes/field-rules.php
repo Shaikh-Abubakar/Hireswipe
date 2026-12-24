@@ -13,6 +13,10 @@ const PERSON_NAME_PATTERN   = "[\\p{L}\\p{M} .'’\\-]+";
 const NATIONALITY_PATTERN   = "[\\p{L}\\p{M} .'’()\\-]+";
 const QUALIFICATION_PATTERN = "[\\p{L}\\p{M}\\p{N} &+.,'’()\\/\\-]+";
 
+// TODO: confirm against requirements section 10.
+const JOB_TITLE_PATTERN = "[\\p{L}\\p{M}\\p{N} &.,'’()\\/\\-]+";
+const JOB_DESCRIPTION_MAX = 2000;
+
 const NAME_MAX = 255;
 const ADDRESS_MAX = 255;
 const JOB_DETAIL_MAX = 1000;

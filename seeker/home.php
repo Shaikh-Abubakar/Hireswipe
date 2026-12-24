@@ -1,6 +1,4 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../includes/bootstrap.php';
-$role = 'seeker';
-$user = require_role($role);
-require __DIR__ . '/../includes/home-layout.php';
+require_once __DIR__ . '/../includes/app-page.php';
+placeholder_page('seeker', 'home', 'Home');

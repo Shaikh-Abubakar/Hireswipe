@@ -32,6 +32,12 @@
     },
     text: (value, form, input) => value.trim() !== '' && value.length <= Number(input.dataset.max),
     money: value => /^\d{1,10}(\.\d{1,2})?$/.test(value.trim()) && Number(value) > 0,
+    // Job form. amount allows thousand separators.
+    amount: value => {
+      const n = value.trim().replace(/,/g, '');
+      return /^\d{1,10}(\.\d{1,2})?$/.test(n) && Number(n) > 0;
+    },
+    whole: value => /^\d{1,3}$/.test(value.trim()) && Number(value) <= 255,
     choice: (value, form, input) => form.elements[input.name].value !== '',
     upload: (value, form, input) => input.files.length > 0 || input.dataset.saved === '1',
     photo: (value, form, input) => input.dataset.pending !== '1' && (input.files.length > 0 || input.dataset.saved === '1'),
@@ -84,6 +90,22 @@
     // Once a field shows an error, clear it as soon as the value is fixed.
     form.addEventListener('input', () => {
       inputs.filter(input => input.hasAttribute('aria-invalid')).forEach(check);
+    });
+  });
+
+  // Show 30000 as 30,000 when the field loses focus.
+  document.querySelectorAll('input[data-amount]').forEach(input => {
+    input.addEventListener('blur', () => {
+      const n = input.value.trim().replace(/,/g, '');
+      if (!/^\d+(\.\d{0,2})?$/.test(n)) return;
+      const [whole, part] = n.split('.');
+      input.value = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (part ? `.${part}` : '');
+    });
+  });
+
+  document.querySelectorAll('form[data-confirm]').forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!window.confirm(form.dataset.confirm)) event.preventDefault();
     });
   });
 

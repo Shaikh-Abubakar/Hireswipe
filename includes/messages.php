@@ -73,6 +73,19 @@ const MSG = [
     'camera_failed'    => 'The camera is not available. Choose a file instead.',
     'cv'               => 'Upload your CV as a PDF of 5 MB or less.',
 
+    // Jobs
+    'title'               => "Enter a job title of up to 255 characters. Use letters, numbers, spaces and & . , ' ( ) / - only.",
+    'description'         => 'Character limit reached.',
+    'experience_required' => 'Enter experience in whole years, 0 or more.',
+    'job_type'            => 'Choose a job type.',
+    'workplace_type'      => 'Choose a workplace type.',
+    'job_created'         => 'Job created successfully!',
+    'job_updated'         => 'Job updated successfully!',
+    'job_deleted'         => 'Job deleted.',
+    'job_confirm_delete'  => 'Are you sure you want to delete this job?',
+    'job_missing'         => 'Job not found.',
+    'no_data'             => 'No data found',
+
     // Map picker
     'search_empty'     => 'Type an address, then select Search.',
     'search_none'      => 'No match found. Edit the address, or place the pin on the map yourself.',

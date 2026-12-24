@@ -10,11 +10,14 @@ function in_transaction(callable $work): mixed {
     try {
         $result = $work();
         $pdo->commit();
-        return $result;
     } catch (Throwable $ex) {
         $pdo->rollBack();
+        notification_queue(); // the action was not saved, so drop its notifications
         throw $ex;
     }
+    // The action is saved. notify() logs its own errors and cannot undo it.
+    foreach (notification_queue() as $args) notify(...$args);
+    return $result;
 }
 
 /**
@@ -45,17 +48,20 @@ function create_interview(int $employerId, int $seekerId, int $jobId): bool {
         if ($stmt->rowCount() === 0) return false;
 
         $stmt = db()->prepare(
-            'SELECT j.title, e.company_name, e.user_id AS employer_user_id, s.full_name, s.user_id AS seeker_user_id
+            'SELECT j.title, e.company_name, e.user_id AS employer_user_id, s.full_name, s.user_id AS seeker_user_id,
+                    x.id AS interview_id, UNIX_TIMESTAMP(x.created_at) AS created
              FROM jobs j
              JOIN employer_profiles e ON e.id = ?
              JOIN seeker_profiles s ON s.id = ?
+             JOIN interviews x ON x.job_id = j.id AND x.seeker_id = s.id
              WHERE j.id = ?');
         $stmt->execute([$employerId, $seekerId, $jobId]);
         $i = $stmt->fetch();
         foreach ([['seeker', $i['seeker_user_id'], $i['company_name']],
                   ['employer', $i['employer_user_id'], $i['full_name']]] as [$role, $userId, $other]) {
             notify((int)$userId, $role, 'interview', MSG['notif_interview_title'],
-                sprintf(MSG['notif_interview'], $other, $i['title']));
+                sprintf(MSG['notif_interview'], $other, $i['title']),
+                (int)$i['interview_id'], "interview:{$i['interview_id']}:{$i['created']}");
         }
         return true;
     });
@@ -90,10 +96,15 @@ function check_match(int $seekerId, int $jobId): ?array {
 
         if (!create_interview((int)$m['employer_id'], $seekerId, $jobId)) return null;
 
+        $stmt = db()->prepare('SELECT id, UNIX_TIMESTAMP(created_at) AS created FROM interviews
+                               WHERE seeker_id = ? AND job_id = ?');
+        $stmt->execute([$seekerId, $jobId]);
+        $x = $stmt->fetch();
         foreach ([['seeker', $m['seeker_user_id'], $m['company_name']],
                   ['employer', $m['employer_user_id'], $m['full_name']]] as [$role, $userId, $other]) {
             notify((int)$userId, $role, 'match', MSG['notif_match_title'],
-                sprintf(MSG['notif_match'], $other, $m['title']));
+                sprintf(MSG['notif_match'], $other, $m['title']),
+                (int)$x['id'], "match:{$x['id']}:{$x['created']}");
         }
         return ['company' => $m['company_name'], 'title' => $m['title']];
     });

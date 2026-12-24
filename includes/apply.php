@@ -103,8 +103,13 @@ function apply_to_job(int $seekerId, int $userId, int $jobId): array {
                          seeker_interested = IF(is_deleted = 1, 0, seeker_interested),
                          employer_interested = IF(is_deleted = 1, 0, employer_interested),
                          applied = 1, applied_at = NOW(), is_deleted = 0')->execute([$seekerId, $jobId]);
+        $stmt = db()->prepare('SELECT id, UNIX_TIMESTAMP(applied_at) AS applied FROM interests
+                               WHERE seeker_id = ? AND job_id = ?');
+        $stmt->execute([$seekerId, $jobId]);
+        $a = $stmt->fetch();
         notify((int)$job['employer_user_id'], 'employer', 'application', MSG['notif_applicant_title'],
-            sprintf(MSG['notif_applicant'], $job['full_name'], $job['title']));
+            sprintf(MSG['notif_applicant'], $job['full_name'], $job['title']),
+            $seekerId, "application:{$a['id']}:{$a['applied']}");
         return ['gone' => false, 'match' => check_match($seekerId, $jobId)];
     });
 }

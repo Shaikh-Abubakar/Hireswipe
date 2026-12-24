@@ -129,4 +129,10 @@ const MSG = [
     'interest_saved'        => 'Interest shown.',
     'interest_scheduled'    => 'Interest shown. An interview is already scheduled.',
     'applicant_gone'        => 'That applicant is no longer available.',
+
+    // Notifications
+    'notification_missing'   => 'Notification not found.',
+    'notifications_noscript' => 'Turn on JavaScript to load more notifications.',
+    'settings_saved'         => 'Setting saved.',
+    'master_off'             => 'All notifications are off. Your choices below are kept.',
 ];

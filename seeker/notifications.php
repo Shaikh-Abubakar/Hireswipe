@@ -1,4 +1,5 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../includes/app-page.php';
-placeholder_page('seeker', 'notifications', 'Notifications');
+require_once __DIR__ . '/../includes/notification-pages.php';
+
+notification_screen('seeker');

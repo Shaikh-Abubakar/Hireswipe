@@ -43,3 +43,14 @@
 .alert-success{border:1px solid #d6ff6455;background:#d6ff6412;color:var(--lime)}
 /* Interview tab */
 .apply-item .job-actions .btn{text-decoration:none}
+/* Notifications */
+.job-list form{margin:0}
+.job.notif{width:100%;justify-content:flex-start;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.job.notif.is-unread{border-color:var(--cyan)}
+.notif-icon{flex:none;color:var(--cyan)}
+.notif-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notif-text{display:grid;gap:4px;min-width:0;font-size:.9rem;line-height:1.45}
+.notif-new{font-size:.75rem;font-weight:800;color:var(--cyan)}
+.notif-all{display:flex;justify-content:center;margin-top:14px}
+.job.switch-row{flex-direction:row;align-items:center}
+.switch-row .btn{min-width:64px}

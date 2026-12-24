@@ -38,3 +38,6 @@
 .tickets li span:first-child{min-width:0}
 .tickets a{color:var(--cyan);font-weight:800;padding:4px 8px}
 .details .btn-wide{margin-top:12px}
+/* Unread count on the bell */
+.icon-link{position:relative}
+.bell-count{position:absolute;top:-6px;right:-6px;min-width:20px;padding:2px 5px;border-radius:10px;background:var(--pink);color:#17122d;font-size:.7rem;font-weight:800;line-height:16px;text-align:center}

@@ -127,9 +127,14 @@ function send_invitation(int $employerId, int $userId, int $seekerId, int $jobId
             db()->prepare('INSERT INTO invitations (employer_id, seeker_id, job_id) VALUES (?, ?, ?)')
                 ->execute([$employerId, $seekerId, $jobId]);
         }
+        $stmt = db()->prepare('SELECT id, UNIX_TIMESTAMP(created_at) AS created FROM invitations
+                               WHERE seeker_id = ? AND job_id = ?');
+        $stmt->execute([$seekerId, $jobId]);
+        $inv = $stmt->fetch();
         $company = employer_profile($userId)['company_name'];
         notify($seekerUserId, 'seeker', 'invitation', MSG['notif_invite_title'],
-            sprintf(MSG['notif_invite'], $company, $job['title']));
+            sprintf(MSG['notif_invite'], $company, $job['title']),
+            (int)$inv['id'], "invitation:{$inv['id']}:{$inv['created']}");
         return 'sent';
     });
 }

@@ -7,7 +7,7 @@ require_once __DIR__ . '/swipe.php';
 const DEFAULT_PHOTO = 'assets/img/default-photo.svg';
 
 /** Newest seeker this employer has not liked or rejected. Never the user's own profile. */
-function next_candidate(int $employerId, int $userId): ?array {
+function next_candidate(int $employerId, int $userId, int $skip = 0): ?array {
     $stmt = db()->prepare(
         'SELECT s.* FROM seeker_profiles s
          JOIN users u ON u.id = s.user_id AND u.is_deleted = 0
@@ -16,7 +16,7 @@ function next_candidate(int $employerId, int $userId): ?array {
                            WHERE l.employer_id = ? AND l.seeker_id = s.id AND l.is_deleted = 0)
            AND NOT EXISTS (SELECT 1 FROM rejected_candidates r
                            WHERE r.employer_id = ? AND r.seeker_id = s.id AND r.is_deleted = 0)
-         ORDER BY s.created_at DESC, s.id DESC LIMIT 1');
+         ORDER BY s.created_at DESC, s.id DESC LIMIT 1 OFFSET ' . $skip);
     $stmt->execute([$userId, $employerId, $employerId]);
     return $stmt->fetch() ?: null;
 }
@@ -95,6 +95,7 @@ function candidate_card(?array $c, bool $open = false): string {
         . '</div>';
 
     return '<article class="swipe-card' . ($open ? ' is-static' : '') . '">'
+        . ($open ? '' : '<span class="stamp stamp-yes" aria-hidden="true">Accept</span><span class="stamp stamp-no" aria-hidden="true">Pass</span>')
         . '<img class="photo" src="' . e(image_url($c['picture_path'], DEFAULT_PHOTO)) . '" alt="" draggable="false">'
         . '<h2>' . e($c['full_name']) . ', ' . (int)$c['age'] . '</h2>'
         . facts_list([

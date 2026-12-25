@@ -19,7 +19,7 @@ $unread = unread_count((int)$user['id'], $role);
     </a>
   </div>
   <div id="deck">
-<?php if (!empty($ds) && $feed['has_card']): ?>
+<?php if ($feed['has_card']): ?>
     <div class="stack">
       <?= $feed['card'] ?>
 <?php if (!empty($feed['behind'])): ?>      <div class="behind" aria-hidden="true" inert><?= $feed['behind'] ?></div>
@@ -27,25 +27,23 @@ $unread = unread_count((int)$user['id'], $role);
     </div>
 <?php else: ?>
     <?= $feed['card'] ?>
-<?php if (!empty($ds)): ?>    <p class="empty-next"><a class="btn btn-primary" href="<?= e(url($feed['search'])) ?>"><?= e($feed['search_label']) ?></a></p>
-<?php endif; ?>
+    <p class="empty-next"><a class="btn btn-primary" href="<?= e(url($feed['search'])) ?>"><?= e($feed['search_label']) ?></a></p>
 <?php endif; ?>
   </div>
 <?php if ($feed['has_card']): ?>
   <form class="swipe-actions" method="post" action="<?= e(url($feed['endpoint'])) ?>">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <input type="hidden" name="id" value="<?= (int)$feed['id'] ?>">
-    <button class="btn <?= !empty($ds) ? 'btn-reject' : 'btn-ghost' ?>" type="submit" name="action" value="reject">Pass</button>
+    <button class="btn btn-reject" type="submit" name="action" value="reject">Pass</button>
     <button class="btn btn-primary" type="submit" name="action" value="<?= e($feed['yes']) ?>"><?= e($feed['yes_label']) ?></button>
   </form>
-<?php endif; ?>
-<?php if ($feed['has_card']): ?>
-  <p id="swipe-status" role="status"></p>
-  <p class="key-hint">Drag the card, or use the left and right arrow keys.</p>
+  <p id="swipe-status" class="muted" role="status"></p>
+  <p class="key-hint">Drag the card, or use ← and → arrow keys</p>
 <?php endif; ?>
 </section>
 <?php if (!empty($feed['match'])): ?>
 <dialog class="match" open aria-labelledby="match-title">
+  <span class="match-badge">Mutual Match</span>
   <h2 id="match-title">It's a match!</h2>
   <p><?= e(sprintf(MSG['match_text'], $feed['match']['company'], $feed['match']['title'])) ?></p>
   <a class="btn btn-primary" href="<?= e(url($role . '/interview.php')) ?>">View interview</a>

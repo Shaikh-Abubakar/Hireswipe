@@ -1,33 +1,85 @@
-/* Setup wizard and map picker. Uses the colours from style.css. */
-.wizard h1{font-size:clamp(1.6rem,6vw,2.4rem);overflow-wrap:anywhere}
-.wizard-progress{display:grid;gap:8px;font-size:.75rem;color:var(--muted);font-weight:700}
-.wizard-progress progress{width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#e8ebf3;appearance:none}
-.wizard-progress progress::-webkit-progress-bar{background:#e8ebf3}
-.wizard-progress progress::-webkit-progress-value{background:linear-gradient(90deg,var(--violet),var(--cyan))}
-.wizard-progress progress::-moz-progress-bar{background:var(--cyan)}
-.wizard-nav{display:flex;flex-direction:row-reverse;gap:10px;margin-top:6px}
-.wizard-nav .btn{flex:1;min-height:48px}
-.wizard .form-stack input:not([type=radio]),.wizard .form-stack select,.wizard .form-stack textarea{font-size:16px}
-.wizard textarea{resize:vertical}
-.wizard [aria-invalid=true]{border-color:#ff6b9b!important}
-.choice-list{display:grid;gap:10px}
-.wizard .choice-list label{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:.9rem;background:#fff}
-.wizard .choice-list input{width:18px;height:18px;margin:0;accent-color:var(--violet)}
-.wizard .choice-list label:has(input:checked){border-color:var(--violet);background:#f8f7ff}
-.logo-preview{width:120px;height:120px;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#fff}
-.logo-preview[hidden]{display:none}
-.location-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media(max-width:800px){.auth-panel:has(.wizard) .visual-panel{display:none}}
+/* Setup wizard and map picker. Uses tokens from style.css. */
+.wizard h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); overflow-wrap: anywhere; }
+.wizard-progress { display: grid; gap: 8px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.wizard-progress progress {
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  appearance: none;
+}
+.wizard-progress progress::-webkit-progress-bar { background: var(--surface-subtle); }
+.wizard-progress progress::-webkit-progress-value { background: var(--brand); border-radius: 999px; }
+.wizard-progress progress::-moz-progress-bar { background: var(--brand); }
+.wizard-nav { display: flex; flex-direction: row-reverse; gap: 10px; margin-top: 8px; }
+.wizard-nav .btn { flex: 1; min-height: 46px; }
+.wizard .form-stack input:not([type=radio]),
+.wizard .form-stack select,
+.wizard .form-stack textarea { font-size: 16px; }
+.wizard textarea { resize: vertical; }
+.wizard [aria-invalid=true] { border-color: var(--danger) !important; }
+.choice-list { display: grid; gap: 8px; }
+.wizard .choice-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 500;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.wizard .choice-list label:hover { border-color: var(--accent); background: #fafbfc; }
+.wizard .choice-list input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.wizard .choice-list label:has(input:checked) {
+  border-color: var(--accent);
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.logo-preview {
+  width: 112px;
+  height: 112px;
+  padding: 8px;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.logo-preview[hidden] { display: none; }
+.location-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (max-width: 800px) { .auth-panel:has(.wizard) .visual-panel { display: none; } }
 
 /* Job seeker: tickets, files and profile picture. */
-.wizard .ticket{min-width:0;margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.wizard .ticket legend{font-size:.75rem;font-weight:800;color:var(--cyan);padding:0 6px}
-.file-info{margin:6px 0 0;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
-.file-info:empty{display:none}
-.wizard .form-stack label.check-line{display:flex;align-items:center;gap:10px;min-height:44px}
-.wizard .check-line input{width:18px;height:18px;margin:0;accent-color:var(--violet)}
-.wizard .choice-list label{overflow-wrap:anywhere}
-.wizard .choice-list input{flex:none}
-.photo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.photo-preview{width:160px;height:160px;justify-self:center;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
-.photo-preview[hidden]{display:none}
+.wizard .ticket {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  background: var(--surface);
+}
+.wizard .ticket legend { font-size: .78rem; font-weight: 700; color: var(--ink-2); padding: 0 6px; }
+.file-info { margin: 4px 0 0; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.file-info:empty { display: none; }
+.wizard .form-stack label.check-line { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; }
+.wizard .check-line input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.photo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.photo-preview {
+  width: 140px;
+  height: 140px;
+  justify-self: center;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.photo-preview[hidden] { display: none; }

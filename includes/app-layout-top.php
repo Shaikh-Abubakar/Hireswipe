@@ -15,16 +15,15 @@ $flash = take_flash();
 ?><!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#f6f7f9">
 <title><?= e($title) ?> — <?= e(APP_NAME) ?></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(url('assets/css/style.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/style.css')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/wizard.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/wizard.css')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/app.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/app.css')) ?>">
-<?php if (!empty($ds)): ?>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(url('assets/css/ds.css') . '?v=' . filemtime(__DIR__ . '/../assets/css/ds.css')) ?>">
-<?php endif; ?>
-</head><body class="app-body<?= !empty($ds) ? ' ds' : '' ?>">
+</head><body class="app-body">
 <header class="topbar">
   <a class="brand" href="<?= e(url($role . '/home.php')) ?>"><span class="brand-mark">H</span>HireSwipe</a>
   <nav class="tabs" aria-label="Main">

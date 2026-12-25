@@ -9,7 +9,6 @@ $job = next_job($seekerId, (int)$user['id']);
 $behind = $job ? next_job($seekerId, (int)$user['id'], 1) : null;
 $match = $_SESSION['match_popup'] ?? null;
 unset($_SESSION['match_popup']);
-$ds = true; // new design system
 $feed = [
     'heading' => 'Jobs for you', 'endpoint' => 'seeker/job-action.php',
     'card' => job_card($job), 'behind' => $behind ? job_card($behind) : '', 'match' => $match, 'has_card' => (bool)$job,
